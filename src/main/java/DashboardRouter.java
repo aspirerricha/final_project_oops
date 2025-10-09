@@ -27,7 +27,7 @@ public class DashboardRouter {
 
         } else if (role.equals("OFFICER") || role.equals("USER")) {
             // PATH 2: Officer/User Dashboard
-            new OfficerPagePlaceholder(username, role).setVisible(true);
+             new DashboardUI();
 
             // TODO FOR OFFICER TEAM: Replace 'new OfficerPagePlaceholder(...)' with the final Officer Dashboard class
 
@@ -68,24 +68,5 @@ public class DashboardRouter {
     /**
      * Internal Placeholder UI for the OFFICER/USER Dashboard.
      */
-    private static class OfficerPagePlaceholder extends JFrame {
-        public OfficerPagePlaceholder(String username, String userRole) {
-            setTitle("CRMS Dashboard - " + userRole + " (OFFICER VIEW)");
-            setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            setSize(700, 450);
-            setLocationRelativeTo(null);
-            setLayout(new FlowLayout(FlowLayout.CENTER, 25, 25));
 
-            JLabel welcomeLabel = new JLabel("Welcome, Officer: " + username);
-            welcomeLabel.setFont(new Font("Arial", Font.BOLD, 20));
-            welcomeLabel.setForeground(Color.RED.darker());
-
-            JLabel roleLabel = new JLabel("Access Level: " + userRole + " - Standard Operations");
-            roleLabel.setFont(new Font("Arial", Font.ITALIC, 15));
-
-            add(welcomeLabel);
-            add(roleLabel);
-            add(new JLabel("--- This is the dedicated OFFICER/USER PAGE placeholder (Inbuilt in Router). ---"));
-        }
-    }
 }
