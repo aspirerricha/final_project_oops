@@ -1,4 +1,3 @@
-
 import javax.swing.*;
 import java.awt.*;
 import java.sql.Connection;
@@ -84,7 +83,7 @@ public class AdminAccountCreator {
             // --- CORE SECURITY STEP: HASHING ---
             String hashed_password = BCrypt.hashpw(adminPassword, BCrypt.gensalt());
 
-            String sql = "INSERT INTO users (username, password_hash, user_role, is_active) VALUES (?, ?, 'ADMIN', TRUE)";
+            String sql = "INSERT INTO users (id, username, password_hash, user_role, is_active) VALUES (0, ?, ?, 'ADMIN', TRUE)";
 
             try (Connection conn = DriverManager.getConnection(DB_URL_CRMS, mysqlUser, mysqlPass);
                  PreparedStatement pstmt = conn.prepareStatement(sql)) {

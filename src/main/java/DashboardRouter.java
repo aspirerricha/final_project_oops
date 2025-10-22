@@ -21,13 +21,13 @@ public class DashboardRouter {
 
         if (role.equals("ADMIN")) {
             // PATH 1: Admin Dashboard
-            new AdminPagePlaceholder(username, role).setVisible(true);
+            AdminDashboardUI.main(null);
 
             // TODO FOR ADMIN TEAM: Replace 'new AdminPagePlaceholder(...)' with the final Admin Dashboard class
 
         } else if (role.equals("OFFICER") || role.equals("USER")) {
             // PATH 2: Officer/User Dashboard
-             new DashboardUI();
+             DashboardUI.main(null);
 
             // TODO FOR OFFICER TEAM: Replace 'new OfficerPagePlaceholder(...)' with the final Officer Dashboard class
 
@@ -37,36 +37,5 @@ public class DashboardRouter {
         // --- END ROLE-BASED ROUTING LOGIC ---
     }
 
-    // =================================================================
-    // INBUILT PLACEHOLDER WINDOWS temporary
-    // =================================================================
-
-    /**
-     * Internal Placeholder UI for the ADMIN Dashboard.
-     */
-    private static class AdminPagePlaceholder extends JFrame {
-        public AdminPagePlaceholder(String username, String userRole) {
-            setTitle("CRMS Dashboard - " + userRole + " (ADMIN VIEW)");
-            setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            setSize(800, 500);
-            setLocationRelativeTo(null);
-            setLayout(new FlowLayout(FlowLayout.CENTER, 30, 30));
-
-            JLabel welcomeLabel = new JLabel("Welcome, Administrative User: " + username);
-            welcomeLabel.setFont(new Font("Arial", Font.BOLD, 22));
-            welcomeLabel.setForeground(Color.BLUE.darker());
-
-            JLabel roleLabel = new JLabel("Access Level: " + userRole + " - Full System Control");
-            roleLabel.setFont(new Font("Arial", Font.ITALIC, 16));
-
-            add(welcomeLabel);
-            add(roleLabel);
-            add(new JLabel("--- This is the dedicated ADMIN PAGE placeholder (Inbuilt in Router). ---"));
-        }
-    }
-
-    /**
-     * Internal Placeholder UI for the OFFICER/USER Dashboard.
-     */
 
 }

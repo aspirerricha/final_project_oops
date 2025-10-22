@@ -197,46 +197,6 @@ class CrimeEntryUI extends JFrame {
 
 // -----------------------------------------------------------
 
-class DisplayRecordsUI extends JFrame {
-
-    public DisplayRecordsUI() {
-        setTitle("Display Crime Records");
-        setSize(800, 400);
-        setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setLayout(new BorderLayout());
-
-        // Table model
-        DefaultTableModel model = new DefaultTableModel(
-                new String[]{"Case ID","Name", "Crime Type", "Date", "Location", "Status"}, 0);
-        JTable table = new JTable(model);
-        add(new JScrollPane(table), BorderLayout.CENTER);
-
-        try {
-
-            CrimeRecordDAO dao = new CrimeRecordDAO();
-            List<CrimeRecord> records = dao.getAllCrimeRecords();
-
-            // Populate the table
-            SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy");
-            for (CrimeRecord crime : records) {
-                model.addRow(new Object[]{
-                        crime.getCaseId(),
-                        crime.getDescription(),
-                        crime.getCrimeType(),
-                        sdf.format(crime.getDate()), // Format date for display
-                        crime.getLocation(),
-                        crime.getStatus(),
-                });
-            }
-
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            JOptionPane.showMessageDialog(this, "Error fetching data from database: " + ex.getMessage());
-        }
-    }
-}
-
 // -----------------------------------------------------------
 
 class SearchRecordUI extends JFrame {
